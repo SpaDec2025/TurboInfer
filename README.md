@@ -1,55 +1,75 @@
-# Supplementary Materials
+# Artifact Appendix: On-Device LLM Inference & Profiling
 
-Welcome to the supplementary materials repository. This page contains the source code, Android applications (APKs), compiled model weights, additional experimental results, and demonstration videos related to our project.
+Welcome to the official repository for our paper. This project contains the source code, Android applications (APKs), pre-compiled model weights, and automation scripts required to reproduce our experimental results.
 
 ---
 
-## 📂 1. Source Code
+## 📂 1. Source Code & Scripts
 
-All source code is located in the `code/` directory, which includes the following main components:
+The `code/` directory contains the core implementation and data management tools:
 
-* **[Ztt Source Code](./code/ztt_source/)**: Core implementation of the Ztt algorithm.
-* **[Data Fetching Scripts](./code/data_fetch/)**: Automation scripts for data retrieval to reproduce the experiments.
-* **[Plotting Scripts](./code/plotting/)**: Python/Matplotlib scripts used to generate the charts and figures.
-
-*Environment Requirements: Python 3.8+, PyTorch 1.10+*
+*   **[`ztt_source_code/`](./code/ztt_source_code/)**: Core implementation of the Ztt algorithm.
+*   **[`data_fetch/`](./code/data_fetch/)**: Data Retrieval Scripts.During on-device inference, profiling data (such as execution logs, timestamps, and hardware metrics) is saved to the smartphone's internal storage. These scripts automate the process of pulling that data from the mobile device to the host PC for post-processing and analysis.
+*   **[`plotting_scripts/`](./code/plotting_scripts/)**: Python/Matplotlib scripts used to generate the charts and figures presented in the paper.
 
 ---
 
 ## 📱 2. Android Applications (APKs)
 
-To demonstrate the on-device performance, we provide two versions of the APK for installation and testing:
+We provide two versions of the APK for evaluation. Both versions are built on the **MLC-LLM** framework and have our proposed methods fully integrated.
 
-* 📥 **[Download APK (With PMU)](./apks/app_with_pmu.apk)**: The version integrated with the Performance Monitoring Unit (PMU).
-* 📥 **[Download APK (Without PMU)](./apks/app_without_pmu.apk)**: The baseline version without PMU integration.
+| APK Version | Method Integrated | Compatibility Note |
+| :--- | :--- | :--- |
+| **[With PMU](./apks/withPMU.zip)** | Yes (Our Method + MLC-LLM) | Includes logic for accessing the GPU Performance Monitoring Unit (PMU). |
+| **[No PMU](./apks/NoPMU.zip)** | Yes (Our Method + MLC-LLM) | Standard version without PMU access logic. |
 
-> **Installation Note**: If you are testing on a mobile device, please ensure that "Install unknown apps" is enabled in your Android settings.
-
----
-
-## 🧠 3. Compiled Model Weights
-
-We provide the compiled models used for the final on-device evaluation:
-
-* 📥 **[Download Compiled Model (`compiled_model.bin`)](./weights/compiled_model.bin)** 
-
-*(Note: If the compiled model size exceeds 100MB, please download the full files from [GitHub Releases](#) or [Google Drive](#).)*
+### Why provide two versions?
+The functionality and the core algorithms are identical in both versions. The reason for providing two separate APKs is strictly to ensure **hardware compatibility**:
+*   **PMU Access Restrictions:** Accessing low-level hardware counters (PMU) requires specific kernel permissions and hardware driver support. 
+*   **Device Failures:** On some commercial smartphones, these hardware-level counters are locked by manufacturers or restricted by security policies. On such devices, an APK that attempts to initialize PMU access may fail to launch or crash during runtime.
+*   **Solution:** If the "With PMU" version does not run on your specific device, please use the "No PMU" version to evaluate the inference performance.
 
 ---
+
+## 🧠 3. Compiled Model Weights (Offline Deployment)
+
+To ensure a stable and fully offline deployment, we provide **[`compiled model weights`](./weights/)**
+
+**Why Offline Deployment?**
+By providing the compiled models, we avoid common issues associated with online downloads (such as network instability or server timeouts) and environment-specific compilation errors on the mobile device. These weights are ready to be pushed directly to the smartphone’s designated directory.
+
+### Deployment Instructions
+Since modern Android systems enforce strict storage policies, we recommend a two-step staging approach to push the weights to the app's sandbox:
+
+```bash
+# 1. Push compiled model weights from PC to Android temporary staging directory
+adb push ./weights/Qwen1.5_1.8B_Chat_q4f32_1 /data/local/tmp/
+
+# 2. Create the target application-specific sandbox directory
+# Note: Ensure you have launched the APK once before this step
+adb shell "mkdir -p /storage/emulated/0/Android/data/ai.mlc.mlcchat/files/"
+
+# 3. Copy the weights to the target directory for offline inference
+adb shell "cp -r /data/local/tmp/Qwen1.5_1.8B_Chat_q4f32_1/ /storage/emulated/0/Android/data/ai.mlc.mlcchat/files/"
+```
 
 ## 📊 4. Additional Results
 
-This section presents supplementary experimental results and high-resolution figures.
+This section presents supplementary experimental results, focusing on the GPU stall ratios to analyze execution bottlenecks during LLM inference on mobile devices. 
 
-### Experiment A: Performance Comparison
-![Performance Comparison](./assets/images/result1.png)
-*Figure 1: Inference latency comparison across different models on mobile devices.*
+> 💡 **Note:** The scripts used to generate the figures below are available in the [`./code/plotting_scripts/`](./code/plotting_scripts/) directory.
 
-### Experiment B: Energy Consumption Analysis
-![Energy Consumption Analysis](./assets/images/result2.png)
-*Figure 2: Accuracy analysis of energy consumption after PMU integration.*
+### A. Kernel-Level GPU Stall Analysis
+Extracted from `KernelTimestamp.txt`, this analysis measures the proportion of idle time between individual GPU kernel executions. It highlights scheduling inefficiencies and GPU underutilization at a fine-grained level.
 
----
+![Kernel-Level GPU Stall Ratio](./assets/images/kernel_stall.jpeg)
+*Figure 1: Kernel-level GPU stall ratios during the decode phase. (Corresponds to Figure 5a in the main paper).*
+
+### B. Token-Level GPU Stall Analysis
+Extracted from `OpTimeline.txt`, this metric evaluates the GPU idle time between the generation of consecutive tokens. It provides a broader view of sequential token generation efficiency and exposes bottlenecks caused by inter-token delays.
+
+![Token-Level GPU Stall Ratio](./assets/images/token_stall.jpeg)
+*Figure 2: Token-level GPU stall ratios during the decode phase. (Corresponds to Figure 5b in the main paper).*
 
 ## 🎬 5. Demo Video
 
@@ -59,11 +79,3 @@ The following video demonstrates the application running on a real device.
   <source src="./assets/videos/demo.mp4" type="video/mp4">
   Your browser does not support the video tag.
 </video>
-
-> 📺 **[Alternatively, click here to watch the HD demo video on YouTube](#)**
-
----
-
-## 📧 Contact
-
-Please feel free to open an issue in this repository for any questions or technical support during the double-blind review process.
