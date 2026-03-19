@@ -1,4 +1,4 @@
-# Artifact Appendix: On-Device LLM Inference & Profiling
+# Artifact Appendix
 
 Welcome to the official repository for our paper. This project contains the source code, Android applications (APKs), pre-compiled model weights, and automation scripts required to reproduce our experimental results.
 
@@ -33,17 +33,18 @@ The functionality and the core algorithms are identical in both versions. The re
 
 ## 🧠 3. Compiled Model Weights (Offline Deployment)
 
-To ensure a stable and fully offline deployment, we provide **[`compiled model weights`](./weights/)**
+To ensure a stable and fully offline deployment, we provide pre-compiled model weights. 
+
+Available on [![Hugging Face Model](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-yellow)](https://huggingface.co/spadec/precompiled-models)
 
 **Why Offline Deployment?**
 By providing the compiled models, we avoid common issues associated with online downloads (such as network instability or server timeouts) and environment-specific compilation errors on the mobile device. These weights are ready to be pushed directly to the smartphone’s designated directory.
 
 ### Deployment Instructions
-Since modern Android systems enforce strict storage policies, we recommend a two-step staging approach to push the weights to the app's sandbox:
-
+Since modern Android systems enforce strict storage policies, we recommend a two-step staging approach to push the weights to the app's sandbox. for example:
 ```bash
 # 1. Push compiled model weights from PC to Android temporary staging directory
-adb push ./weights/Qwen1.5_1.8B_Chat_q4f32_1 /data/local/tmp/
+adb push ./Qwen1.5_1.8B_Chat_q4f32_1 /data/local/tmp/
 
 # 2. Create the target application-specific sandbox directory
 # Note: Ensure you have launched the APK once before this step
