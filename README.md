@@ -1,6 +1,6 @@
 # Artifact Appendix
 
-Welcome to the official repository for our paper. This project contains the source code, Android applications (APKs), pre-compiled model weights, and automation scripts required to reproduce our experimental results.
+Welcome to the official repository for our paper. This project contains the source code, raw experimental data, Android applications (APKs), pre-compiled model weights, and automation scripts required to reproduce our experimental results.
 
 ---
 
@@ -10,11 +10,17 @@ The `code/` directory contains the core implementation and data management tools
 
 *   **[`ztt_source_code/`](./code/ztt_source_code/)**: Core implementation of the Ztt algorithm. Originally a SOTA method, we have extended its compatibility to Large Language Models (LLMs) and utilized it as a competitive baseline.
 *   **[`data_fetch/`](./code/data_fetch/)**: Data Retrieval Scripts.During on-device inference, profiling data (such as execution logs, timestamps, and hardware metrics) is saved to the smartphone's internal storage. These scripts automate the process of pulling that data from the mobile device to the host PC for post-processing and analysis.
-*   **[`plotting_scripts/`](./code/plotting_scripts/)**: Python/Matplotlib scripts used to generate the charts and figures presented in the paper.
+*   **[`plotting_scripts/`](./code/plotting_scripts/)**: Python scripts used to process the raw experimental data (from the `data/` directory) and generate the charts and figures presented in the paper.
 
 ---
 
-## 📱 2. Android Applications (APKs)
+## 📂 2. Raw Experimental Data
+
+The **[`data/`](./data/)** directory contains the raw data of the experimental results presented in our paper. You can use the Python scripts provided in the [`code/plotting_scripts/`](./code/plotting_scripts/) directory to directly process this raw data and reproduce the plots and figures.
+
+---
+
+## 📱 3. Android Applications (APKs)
 
 We provide two versions of the APK for evaluation. Both versions are built on the **MLC-LLM** framework and have our proposed methods fully integrated.
 
@@ -53,7 +59,7 @@ The following table summarizes common devices with known hardware-level support 
 
 ---
 
-## 🧠 3. Compiled Model Weights (Offline Deployment)
+## 🧠 4. Compiled Model Weights (Offline Deployment)
 
 To ensure a stable and fully offline deployment, we provide pre-compiled model weights. 
 
@@ -78,32 +84,32 @@ adb shell "mkdir -p /storage/emulated/0/Android/data/ai.mlc.mlcchat/files/"
 adb shell "cp -r /data/local/tmp/Qwen1.5_1.8B_Chat_q4f32_1/ /storage/emulated/0/Android/data/ai.mlc.mlcchat/files/"
 ```
 
-## 📊 4. Additional Results
+## 📊 5. Additional Results
+This section presents supplementary experimental results, focusing on the GPU stall ratios to analyze execution bottlenecks during LLM inference on mobile devices.
 
-This section presents supplementary experimental results, focusing on the GPU stall ratios to analyze execution bottlenecks during LLM inference on mobile devices. 
+💡 Note: The raw experimental data is available in the ./data/ directory, and the scripts used to process it and generate the figures below are available in the ./code/plotting_scripts/ directory.
 
-> 💡 **Note:** The scripts used to generate the figures below are available in the [`./code/plotting_scripts/`](./code/plotting_scripts/) directory.
+A. Kernel-Level GPU Stall Analysis
+Extracted from KernelTimestamp.txt, this analysis measures the proportion of idle time between individual GPU kernel executions. It highlights scheduling inefficiencies and GPU underutilization at a fine-grained level.
 
-### A. Kernel-Level GPU Stall Analysis
-Extracted from `KernelTimestamp.txt`, this analysis measures the proportion of idle time between individual GPU kernel executions. It highlights scheduling inefficiencies and GPU underutilization at a fine-grained level.
+![alt text](./assets/images/kernel_stall.jpeg)
 
-![Kernel-Level GPU Stall Ratio](./assets/images/kernel_stall.jpeg)
-*Figure 1: Kernel-level GPU stall ratios during the decode phase. (Corresponds to Figure 5a in the main paper).*
+Figure 1: Kernel-level GPU stall ratios during the decode phase. (Corresponds to Figure 5(a) in the submission).
 
-### B. Token-Level GPU Stall Analysis
-Extracted from `OpTimeline.txt`, this metric evaluates the GPU idle time between the generation of consecutive tokens. It provides a broader view of sequential token generation efficiency and exposes bottlenecks caused by inter-token delays.
+B. Token-Level GPU Stall Analysis
+Extracted from OpTimeline.txt, this metric evaluates the GPU idle time between the generation of consecutive tokens. It provides a broader view of sequential token generation efficiency and exposes bottlenecks caused by inter-token delays.
 
-![Token-Level GPU Stall Ratio](./assets/images/token_stall.jpeg)
-*Figure 2: Token-level GPU stall ratios during the decode phase. (Corresponds to Figure 5b in the main paper).*
+![alt text](./assets/images/token_stall.jpeg)
 
-## 🎬 5. Demo Video
+Figure 2: Token-level GPU stall ratios during the decode phase. (Corresponds to Figure 5(b) in the submission).
 
+## 🎬 6. Demo Video
 The following video demonstrates the application running on a real device.
 
 <div align="center">
-  <a href="https://github.com/SpaDec2025/AE-Appendix-files-for-paper-179/releases/download/V0.0.1/Experiment.demonstration.video.mp4">
-    <img src="assets\images\Video_cover.png" width="600px" />
-    <br>
-    download video(200MB MP4)
-  </a>
+<a href="https://github.com/SpaDec2025/AE-Appendix-files-for-paper-179/releases/download/V0.0.1/Experiment.demonstration.video.mp4">
+<img src="assets\images\Video_cover.png" width="600px" />
+<br>
+download video(200MB MP4)
+</a>
 </div>

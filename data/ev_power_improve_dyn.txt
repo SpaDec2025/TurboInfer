@@ -1,0 +1,12 @@
+GalaxyNote10,qwen2.5-1.5B,default,1.10
+GalaxyNote10,qwen2.5-1.5B,ZTT,1.33
+GalaxyNote10,gemma2-2B,default,1.40
+GalaxyNote10,gemma2-2B,ZTT,1.71
+GalaxyNote10,RedPajama-3B,default,1.16
+GalaxyNote10,RedPajama-3B,ZTT,2.00
+OnePlus8,qwen2.5-1.5B,default,1.39
+OnePlus8,qwen2.5-1.5B,ZTT,1.99
+OnePlus8,gemma2-2B,default,1.11
+OnePlus8,gemma2-2B,ZTT,2.03
+OnePlus8,RedPajama-3B,default,1.21
+OnePlus8,RedPajama-3B,ZTT,2.11

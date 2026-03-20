@@ -1,0 +1,11 @@
+Duration,493.000000
+Interval,155.000000
+Duration,79.000000
+Interval,135.000000
+Duration,84.000000
+Interval,128.000000
+Duration,94.000000
+Interval,118.000000
+Duration,80.000000
+Interval,132.000000
+Duration,93.000000
