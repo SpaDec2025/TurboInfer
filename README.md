@@ -10,7 +10,15 @@ The `code/` directory contains the core implementation and data management tools
 
 *   **[`ztt_source_code/`](./code/ztt_source_code/)**: Core implementation of the Ztt algorithm. Originally a SOTA method, we have extended its compatibility to Large Language Models (LLMs) and utilized it as a competitive baseline.
 *   **[`data_fetch/`](./code/data_fetch/)**: Data Retrieval Scripts.During on-device inference, profiling data (such as execution logs, timestamps, and hardware metrics) is saved to the smartphone's internal storage. These scripts automate the process of pulling that data from the mobile device to the host PC for post-processing and analysis.
-*   **[`plotting_scripts/`](./code/plotting_scripts/)**: Python scripts used to process the raw experimental data (from the `data/` directory) and generate the charts and figures presented in the paper.
+*   **[`plotting_scripts/`](./code/plotting_scripts/)**: Python scripts used to process the raw experimental data (from the `data/` directory) and generate the charts and figures presented in the paper.To run the plotting scripts and ensure consistent visualization results, we recommend setting up a Python environment (Conda or venv). A `requirements.txt` file is provided .
+
+**Option A: Using Pip (Recommended for venv)**
+```bash
+# 1. Navigate to the plotting directory
+cd code/plotting_scripts/
+
+# 2. Install dependencies
+pip install -r requirements.txt
 
 ---
 
