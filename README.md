@@ -115,9 +115,9 @@ Figure 2: Token-level GPU stall ratios during the decode phase. (Corresponds to 
 The following video demonstrates the application running on a real device.
 
 <div align="center">
-<a href="https://github.com/SpaDec2025/AE-Appendix-files-for-paper-179/releases/download/V0.0.1/Experiment.demonstration.video.mp4">
+<a href="https://github.com/SpaDec2025/AE-Appendix-files-for-paper-179/releases/download/V0.0.1/Experiment.demo.video.mp4">
 <img src="assets\images\Video_cover.png" width="600px" />
 <br>
-download video(200MB MP4)
+download video(370MB MP4)
 </a>
 </div>
